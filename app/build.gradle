@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing key, kept outside the project (see README). Without keystore.properties the
+// release APK is built unsigned and cannot be installed.
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
+
+android {
+    namespace 'ua.outage.widget'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ua.outage.widget'
+        minSdk 23 // Android 6.0
+        targetSdk 35
+        versionCode 4
+        versionName '1.3'
+        buildConfigField 'boolean', 'DEMO', 'false'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            release {
+                storeFile file(keystore['storeFile'])
+                storePassword keystore['storePassword']
+                keyAlias keystore['keyAlias']
+                keyPassword keystore['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystoreFile.exists()) signingConfig signingConfigs.release
+        }
+        // Fake schedule instead of downloading (see DemoData.java). Installs next to the real app.
+        demo {
+            initWith debug
+            applicationIdSuffix '.demo'
+            buildConfigField 'boolean', 'DEMO', 'true'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    // Android's org.json is stubbed in local unit tests; use the real one there.
+    testImplementation 'org.json:json:20240303'
+}

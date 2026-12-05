@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app is Ukrainian only. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="uk">
+    <string name="app_name">Графік світла</string>
+    <string name="widget_title">Світло · черга %1$s</string>
+    <string name="widget_description">Графік відключень ДТЕК КРЕМ на сьогодні й завтра</string>
+
+    <string name="today">Сьогодні</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="day_title">%1$s · %2$s</string>
+
+    <string name="not_published">Графік ще не опубліковано</string>
+    <string name="no_outages">Відключень не заплановано</string>
+    <string name="no_power">Без світла: %1$s</string>
+    <string name="maybe_off">Можливо: %1$s</string>
+    <string name="unknown_state">Невідомо: %1$s</string>
+
+    <string name="status_ok">ДТЕК %1$s · перевірено %2$s</string>
+    <string name="status_error">Не вдалося оновити: %1$s · дані від %2$s</string>
+    <string name="status_error_never">Не вдалося оновити: %1$s</string>
+    <string name="no_data">Ще немає даних</string>
+    <string name="tap_to_update">Торкніться, щоб оновити</string>
+    <string name="updating">Оновлюю графік…</string>
+
+    <string name="error_network">немає інтернету</string>
+    <string name="error_tls">помилка захищеного з\'єднання</string>
+    <string name="error_http">помилка сервера %1$d</string>
+    <string name="error_data">некоректні дані</string>
+
+    <string name="refresh">Оновити</string>
+    <string name="open_dtek">Відкрити сайт ДТЕК</string>
+    <string name="how_to_add">Щоб додати віджет: утримуйте палець на порожньому місці головного екрана → Віджети → Графік світла. Торкніться віджета, щоб оновити.</string>
+    <string name="source_note">Дані: неофіційне дзеркало github.com/uapowerguardkit/outage-data-ua. Перед плануванням перевіряйте офіційний сайт ДТЕК.</string>
+
+    <string name="update_check">Перевірити оновлення</string>
+    <string name="update_install">Встановити оновлення %1$s</string>
+    <string name="update_version">Версія %1$s</string>
+    <string name="update_latest">Версія %1$s — найновіша</string>
+    <string name="update_available">Доступна нова версія %1$s (у вас %2$s)</string>
+    <string name="update_checking">Перевіряю оновлення…</string>
+    <string name="update_downloading">Завантажую оновлення… %1$d%%</string>
+    <string name="update_confirm">Підтвердьте встановлення у вікні Android</string>
+    <string name="update_check_failed">Не вдалося перевірити оновлення: %1$s</string>
+    <string name="update_failed">Не вдалося встановити оновлення: %1$s</string>
+    <string name="update_no_apk">у випуску немає APK-файлу</string>
+    <string name="update_bad_apk">завантажений файл пошкоджений або не від цього додатка</string>
+    <string name="update_not_newer">файл у випуску не новіший за встановлену версію</string>
+    <string name="update_conflict">інший ключ підпису. Видаліть стару версію й установіть нову вручну</string>
+    <string name="widget_update">Доступне оновлення %1$s — торкніться тут</string>
+</resources>
