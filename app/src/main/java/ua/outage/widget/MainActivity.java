@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -59,6 +61,19 @@ public class MainActivity extends Activity {
                 if (available == null) checkForUpdate(); else installUpdate(available);
             }
         });
+        if (needsAutostart()) {
+            findViewById(R.id.vendor_hint).setVisibility(View.VISIBLE);
+            View settings = findViewById(R.id.open_app_settings);
+            settings.setVisibility(View.VISIBLE);
+            settings.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    // App info: on HyperOS/MIUI it holds "Autostart" and the battery restriction.
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", getPackageName(), null)));
+                }
+            });
+        }
         findViewById(R.id.open_dtek).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -78,6 +93,12 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         updateMessage = null; // E.g. "confirm the install" is stale once the installer screen opens.
+    }
+
+    /** Vendors whose battery manager blocks background work unless the user allows "Autostart". */
+    private static boolean needsAutostart() {
+        String maker = Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.toLowerCase(java.util.Locale.US);
+        return maker.contains("xiaomi") || maker.contains("redmi") || maker.contains("poco");
     }
 
     private void refresh() {

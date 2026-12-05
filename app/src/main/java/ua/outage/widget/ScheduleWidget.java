@@ -3,21 +3,10 @@ package ua.outage.widget;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
+/** Taps on the widget go to {@link RefreshActivity}. */
 public class ScheduleWidget extends AppWidgetProvider {
-    static final String ACTION_REFRESH = "ua.outage.widget.REFRESH";
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-        if (ACTION_REFRESH.equals(intent.getAction())) {
-            Toast.makeText(context, R.string.updating, Toast.LENGTH_SHORT).show();
-            RefreshJob.runNow(context);
-        }
-    }
 
     /**
      * Called on add, after reboot and every 30 min (updatePeriodMillis). Redrawing from the cache

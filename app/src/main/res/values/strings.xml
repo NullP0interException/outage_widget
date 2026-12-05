@@ -47,4 +47,7 @@
     <string name="update_not_newer">файл у випуску не новіший за встановлену версію</string>
     <string name="update_conflict">інший ключ підпису. Видаліть стару версію й установіть нову вручну</string>
     <string name="widget_update">Доступне оновлення %1$s — торкніться тут</string>
+
+    <string name="vendor_hint">Щоб віджет оновлювався у фоні на Xiaomi / Redmi / POCO, увімкніть для цього додатка «Автозапуск», а в «Контролі активності» (батарея) виберіть «Без обмежень».</string>
+    <string name="open_app_settings">Відкрити налаштування додатка</string>
 </resources>

@@ -44,9 +44,10 @@ final class WidgetRenderer {
         }
         views.setTextViewText(R.id.status, Format.status(context, schedule));
 
-        Intent refresh = new Intent(context, ScheduleWidget.class).setAction(ScheduleWidget.ACTION_REFRESH);
-        views.setOnClickPendingIntent(android.R.id.background, PendingIntent.getBroadcast(
-                context, 0, refresh, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        // An activity, not a broadcast: HyperOS/MIUI drop broadcasts without "Autostart" (see RefreshActivity).
+        views.setOnClickPendingIntent(android.R.id.background, PendingIntent.getActivity(
+                context, 0, new Intent(context, RefreshActivity.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 
         AppUpdate.Release update = AppUpdate.available(context);
         views.setViewVisibility(R.id.update_hint, update == null ? View.GONE : View.VISIBLE);
@@ -66,6 +67,16 @@ final class WidgetRenderer {
         views.setTextColor(textId, Format.widgetColor(day));
         views.setImageViewBitmap(barId, BarRenderer.draw(
                 context, day.halves, barWidth, isToday ? Format.dayFraction(now) : -1, LABEL_COLOR));
+    }
+
+    /** Immediate feedback for a tap: "Оновлюю графік…" in the status line until the refresh redraws. */
+    static void showRefreshing(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(context, ScheduleWidget.class));
+        if (ids.length == 0) return;
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
+        views.setTextViewText(R.id.status, context.getString(R.string.updating));
+        manager.partiallyUpdateAppWidget(ids, views);
     }
 
     /** Bar width in px, so the bitmap is drawn at the widget's real size (crisp, undistorted labels). */

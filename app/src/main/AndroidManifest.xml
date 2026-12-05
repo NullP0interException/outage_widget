@@ -23,6 +23,15 @@
             </intent-filter>
         </activity>
 
+        <!-- Invisible; started by a widget tap. Own task, so it never brings the app screen forward. -->
+        <activity
+            android:name=".RefreshActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <receiver
             android:name=".ScheduleWidget"
             android:exported="true"
